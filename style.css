@@ -1,0 +1,498 @@
+
+/* ===== GLOBAL STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --red: #dc0000;
+    --black: #080808;
+    --white: #ffffff;
+    --gray: #aaaaaa;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+/* ===== NAVIGATION BAR ===== */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background-color: #080808;
+    border-bottom: 1px solid #252525;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #cccccc;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.nav-button {
+    padding: 13px 20px;
+    border: 1px solid var(--red);
+    background-color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.nav-button:hover {
+    background-color: transparent;
+    color: var(--red);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    height: 85vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px 7%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.75) 40%,
+            rgba(0, 0, 0, 0.15) 100%
+        ),
+        url("https://images6.alphacoders.com/902/902167.jpg")
+        center / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 1;
+}
+
+.p1 {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6.5vw, 90px);
+    line-height: 1;
+    letter-spacing: -3px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.description {
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 420px;
+    margin-top: 25px;
+}
+
+.hero-button {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 22px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.primary-button {
+    background-color: var(--red);
+    border: 1px solid var(--red);
+}
+
+.primary-button:hover {
+    background-color: white;
+    color: black;
+    border-color: white;
+}
+
+.secondary-button {
+    border: 1px solid #777777;
+}
+
+.secondary-button:hover {
+    background-color: white;
+    color: black;
+    border-color: white;
+}
+
+.hero-label {
+    position: absolute;
+    bottom: 28px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #cccccc;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ===== MODELS SECTION ===== */
+.model {
+    padding: 100px 7%;
+    background-color: #0d0d0d;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-top: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--red);
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.car-card {
+    background-color: #151515;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--red);
+}
+
+.car-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.car-card:hover img {
+    transform: scale(1.05);
+}
+
+.car-card > div {
+    padding: 25px;
+}
+
+.car-card p {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.car-card h3 {
+    font-size: 24px;
+    margin: 12px 0 20px;
+}
+
+.car-card a {
+    display: inline-block;
+    color: #cccccc;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.car-card a:hover {
+    color: var(--red);
+}
+
+/* ===== EXPERIENCE SECTION ===== */
+.experience {
+    padding: 110px 7%;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.82),
+            rgba(0, 0, 0, 0.94)
+        ),
+        url("https://images6.alphacoders.com/902/902167.jpg")
+        center / cover no-repeat;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.experience h2 {
+    font-size: clamp(35px, 5vw, 60px);
+}
+
+.experience h2 span {
+    color: var(--red);
+}
+
+.experience > p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 25px auto 32px;
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+    padding: 100px 7%;
+    background-color: #0a0a0a;
+}
+
+.about .section-heading {
+    max-width: 850px;
+}
+
+.about h2 {
+    font-size: clamp(35px, 4vw, 55px);
+    margin-bottom: 22px;
+}
+
+.about h2 span {
+    color: var(--red);
+}
+
+.about .section-heading > p:last-child {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+    margin-top: 45px;
+}
+
+.about-image {
+    overflow: hidden;
+}
+
+.about-image img {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    max-height: 450px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-text h3 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #292929;
+    background-color: #050505;
+}
+
+footer .logo {
+    font-size: 23px;
+}
+
+footer p,
+footer > a:last-child {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+footer > a:last-child:hover {
+    color: var(--red);
+}
+
+/* ===== TABLET RESPONSIVENESS ===== */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        background-position: 60% center;
+    }
+
+    .car-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-content {
+        gap: 30px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 20px 5%;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-button {
+        padding: 11px;
+        font-size: 10px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        order: 3;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        height: 75vh;
+        min-height: 560px;
+        padding: 40px 5%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 10vw, 60px);
+        letter-spacing: -1px;
+    }
+
+    .p1 {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .hero-label {
+        left: 5%;
+        right: 5%;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .model,
+    .about {
+        padding: 65px 5%;
+    }
+
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .car-card img {
+        height: 240px;
+    }
+
+    .experience {
+        padding: 75px 5%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image img {
+        min-height: 220px;
+    }
+
+    footer {
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
