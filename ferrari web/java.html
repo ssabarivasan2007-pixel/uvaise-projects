@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #button1{
+            background-color: blue;
+            text-align: center;
+            width: 40px;
+            height: 30px;
+        }
+        
+        #button2{
+            background-color:red;
+            text-align: center;
+            width: 40px;
+            height: 30px;
+        }
+        
+        #text1{
+            background-color: aquamarine;
+            text-align: center;
+            
+        }
+    </style>
+</head>
+<body>
+    <h1 id="text1"> Lighting Mode</h1>
+    <button id="button1">Dark</button>
+    <button id="button2">light</button>
+</body>
+<script>
+    document.getElementById("button1").onclick=function(){
+        document.getElementById("text1").innerHTML="Yes Javascript Is Easy"
+    }
+     document.getElementById("button2").onclick=function(){
+        document.getElementById("text1").innerText="Yeah Ofcourse Is Not Easy"
+    }
+
+     document.getElementById("button1").onclick=function(){
+        document.getElementById("text1").style.backgroundColor="black"
+         document.getElementById("text1").style.color="white"
+    }
+     document.getElementById("button2").onclick=function(){
+        document.getElementById("text1").style.backgroundColor="lightgrey"
+         document.getElementById("text1").style.color="black"
+    }
+</script>
+</html>
