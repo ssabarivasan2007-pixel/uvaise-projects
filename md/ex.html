@@ -1,0 +1,1132 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ferrari | Driven By Passion</title>
+
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background-color: rgba(0, 0, 0, 0.85);
+
+            backdrop-filter: blur(10px);
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #fff;
+
+            letter-spacing: 4px;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 35px;
+
+            list-style: none;
+        }
+
+
+        .nav-links li a {
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 18px;
+
+            text-transform: uppercase;
+
+            transition: 0.3s ease-in-out;
+        }
+
+
+        .nav-links li a:hover {
+
+            color: #e60000;
+        }
+
+
+        /* =========================
+           HOME / HERO
+        ========================= */
+
+        .home {
+
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 100px 7% 50px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.75)
+                ),
+                url("images/hero-background.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            overflow: hidden;
+        }
+
+
+        .home-content {
+
+            width: 45%;
+
+            z-index: 2;
+        }
+
+
+        .small-title {
+
+            color: #e60000;
+
+            font-size: 16px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .home h1 {
+
+            font-size: 70px;
+
+            line-height: 1.05;
+
+            letter-spacing: 5px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .description {
+
+            font-size: 17px;
+
+            line-height: 1.7;
+
+            color: #ddd;
+
+            max-width: 500px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           EXPLORE BUTTON
+        ========================= */
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            border: 2px solid #e60000;
+
+            color: white;
+
+            text-decoration: none;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            transition: 0.3s;
+        }
+
+
+        .btn:hover {
+
+            background-color: #e60000;
+
+            box-shadow:
+                0 0 25px rgba(230, 0, 0, 0.6);
+        }
+
+
+        /* =========================
+           HERO CAR
+        ========================= */
+
+        .hero-car {
+
+            position: absolute;
+
+            width: 55%;
+
+            right: 2%;
+
+            bottom: 5%;
+
+            z-index: 1;
+
+            animation:
+                carEnter 1.5s ease-out,
+                carFloat 4s ease-in-out 1.5s infinite;
+        }
+
+
+        /* Car entrance */
+
+        @keyframes carEnter {
+
+            0% {
+
+                opacity: 0;
+
+                transform: translateX(300px);
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform: translateX(0);
+            }
+        }
+
+
+        /* Car floating */
+
+        @keyframes carFloat {
+
+            0%,
+            100% {
+
+                transform: translateY(0);
+            }
+
+            50% {
+
+                transform: translateY(-12px);
+            }
+        }
+
+
+        /* =========================
+           MODELS
+        ========================= */
+
+        .models {
+
+            min-height: 100vh;
+
+            padding: 100px 7%;
+
+            background-color: #080808;
+
+            text-align: center;
+        }
+
+
+        .models h2 {
+
+            font-size: 50px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .section-subtitle {
+
+            color: #aaa;
+
+            margin-bottom: 50px;
+        }
+
+
+        .model-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 30px;
+        }
+
+
+        .model-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            background-color: #111;
+
+            transition: 0.5s;
+        }
+
+
+        .model-card img {
+
+            width: 100%;
+
+            height: 300px;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: 0.6s;
+        }
+
+
+        .model-card:hover img {
+
+            transform: scale(1.08);
+        }
+
+
+        .model-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(230, 0, 0, 0.25);
+        }
+
+
+        .model-info {
+
+            padding: 25px;
+
+            text-align: left;
+        }
+
+
+        .model-info h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .model-info p {
+
+            color: #aaa;
+
+            margin-bottom: 15px;
+        }
+
+
+        .model-info a {
+
+            color: #e60000;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           TRACKS
+        ========================= */
+
+        .tracks {
+
+            min-height: 100vh;
+
+            padding: 100px 7%;
+
+            background-color: #000;
+
+            text-align: center;
+        }
+
+
+        .tracks h2 {
+
+            font-size: 50px;
+
+            margin-bottom: 50px;
+        }
+
+
+        .track-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+        }
+
+
+        .track-card {
+
+            background-color: #111;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            transition: 0.4s;
+        }
+
+
+        .track-card img {
+
+            width: 100%;
+
+            height: 350px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        .track-card h3 {
+
+            font-size: 30px;
+
+            margin-top: 20px;
+        }
+
+
+        .track-card p {
+
+            color: #aaa;
+
+            padding: 10px 0 25px;
+        }
+
+
+        .track-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(230, 0, 0, 0.3);
+        }
+
+
+        /* =========================
+           RACING
+        ========================= */
+
+        .racing {
+
+            min-height: 80vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 100px 7%;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.5),
+                    rgba(0,0,0,0.8)
+                ),
+                url("images/racing.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .racing-content {
+
+            animation:
+                racingReveal 1s ease;
+        }
+
+
+        @keyframes racingReveal {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(50px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .racing h2 {
+
+            font-size: 70px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .racing p {
+
+            font-size: 20px;
+
+            letter-spacing: 5px;
+        }
+
+
+        /* =========================
+           BOOKING
+        ========================= */
+
+        .booking {
+
+            min-height: 100vh;
+
+            padding: 100px 7%;
+
+            background-color: #080808;
+
+            text-align: center;
+        }
+
+
+        .booking h2 {
+
+            font-size: 50px;
+
+            margin-bottom: 50px;
+        }
+
+
+        .booking form {
+
+            width: 600px;
+
+            max-width: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        .booking input,
+        .booking select {
+
+            width: 100%;
+
+            padding: 16px;
+
+            background-color: #111;
+
+            border: 1px solid #333;
+
+            color: white;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+
+        .booking input:focus,
+        .booking select:focus {
+
+            border-color: #e60000;
+        }
+
+
+        .booking button {
+
+            padding: 16px;
+
+            background-color: #e60000;
+
+            color: white;
+
+            border: none;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .booking button:hover {
+
+            background-color: #ff1a1a;
+
+            box-shadow:
+                0 0 25px
+                rgba(230, 0, 0, 0.5);
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                height: auto;
+
+                padding: 20px;
+
+                flex-direction: column;
+
+                gap: 20px;
+            }
+
+
+            .logo {
+
+                font-size: 24px;
+            }
+
+
+            .nav-links {
+
+                gap: 15px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .nav-links li a {
+
+                font-size: 12px;
+            }
+
+
+            .home {
+
+                flex-direction: column;
+
+                justify-content: center;
+
+                text-align: center;
+
+                padding-top: 180px;
+            }
+
+
+            .home-content {
+
+                width: 100%;
+            }
+
+
+            .home h1 {
+
+                font-size: 45px;
+            }
+
+
+            .description {
+
+                margin: 0 auto 30px;
+            }
+
+
+            .hero-car {
+
+                position: relative;
+
+                width: 100%;
+
+                right: auto;
+
+                bottom: auto;
+
+                margin-top: 40px;
+            }
+
+
+            .model-cards {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .track-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .racing h2 {
+
+                font-size: 45px;
+            }
+
+
+            .racing p {
+
+                font-size: 14px;
+
+                letter-spacing: 3px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            FERRARI
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#models">Models</a>
+            </li>
+
+            <li>
+                <a href="#racing">Racing</a>
+            </li>
+
+            <li>
+                <a href="#tracks">Tracks</a>
+            </li>
+
+            <li>
+                <a href="#booking">Bookings</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section class="home" id="home">
+
+        <div class="home-content">
+
+            <p class="small-title">
+                WELCOME TO FERRARI
+            </p>
+
+
+            <h1>
+                DRIVEN BY
+                <br>
+                PASSION
+            </h1>
+
+
+            <p class="description">
+
+                Experience the perfect combination
+                of performance, luxury and Italian design.
+
+            </p>
+
+
+            <a href="#models" class="btn">
+                EXPLORE MODELS
+            </a>
+
+        </div>
+
+
+        <img
+            src="images/hero-car.jpg"
+            class="hero-car"
+            alt="Ferrari Car"
+        >
+
+    </section>
+
+
+    <!-- =========================
+         MODELS
+    ========================= -->
+
+    <section class="models" id="models">
+
+        <h2>
+            OUR MODELS
+        </h2>
+
+
+        <p class="section-subtitle">
+
+            Discover the latest Ferrari models
+            designed for performance and luxury.
+
+        </p>
+
+
+        <div class="model-cards">
+
+
+            <!-- Model 1 -->
+
+            <div class="model-card">
+
+                <img
+                    src="images/car1.jpg"
+                    alt="Ferrari 296 GTB"
+                >
+
+                <div class="model-info">
+
+                    <h3>
+                        296 GTB
+                    </h3>
+
+                    <p>
+                        V6 Hybrid Performance
+                    </p>
+
+                    <a href="#">
+                        DISCOVER →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Model 2 -->
+
+            <div class="model-card">
+
+                <img
+                    src="images/car2.jpg"
+                    alt="Ferrari SF90"
+                >
+
+                <div class="model-info">
+
+                    <h3>
+                        SF90
+                    </h3>
+
+                    <p>
+                        Extreme Hybrid Performance
+                    </p>
+
+                    <a href="#">
+                        DISCOVER →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Model 3 -->
+
+            <div class="model-card">
+
+                <img
+                    src="images/car3.jpg"
+                    alt="Ferrari Purosangue"
+                >
+
+                <div class="model-info">
+
+                    <h3>
+                        PUROSANGUE
+                    </h3>
+
+                    <p>
+                        Ferrari's Four-Door Experience
+                    </p>
+
+                    <a href="#">
+                        DISCOVER →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         RACING
+    ========================= -->
+
+    <section class="racing" id="racing">
+
+        <div class="racing-content">
+
+            <h2>
+                RACING
+            </h2>
+
+            <p>
+                SPEED • PRECISION • PASSION
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TRACKS
+    ========================= -->
+
+    <section class="tracks" id="tracks">
+
+        <h2>
+            TRACK EXPERIENCES
+        </h2>
+
+
+        <div class="track-container">
+
+
+            <!-- Monza -->
+
+            <div class="track-card">
+
+                <img
+                    src="images/track1.jpg"
+                    alt="Monza Track"
+                >
+
+                <h3>
+                    MONZA
+                </h3>
+
+                <p>
+                    Italy
+                </p>
+
+            </div>
+
+
+            <!-- Imola -->
+
+            <div class="track-card">
+
+                <img
+                    src="images/track2.jpg"
+                    alt="Imola Track"
+                >
+
+                <h3>
+                    IMOLA
+                </h3>
+
+                <p>
+                    Italy
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BOOKING
+    ========================= -->
+
+    <section class="booking" id="booking">
+
+        <h2>
+            BOOK YOUR EXPERIENCE
+        </h2>
+
+
+        <form>
+
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                required
+            >
+
+
+            <input
+                type="email"
+                placeholder="Your Email"
+                required
+            >
+
+
+            <select required>
+
+                <option value="">
+                    Select Ferrari
+                </option>
+
+                <option>
+                    296 GTB
+                </option>
+
+                <option>
+                    SF90
+                </option>
+
+                <option>
+                    Purosangue
+                </option>
+
+            </select>
+
+
+            <select required>
+
+                <option value="">
+                    Select Track
+                </option>
+
+                <option>
+                    Monza
+                </option>
+
+                <option>
+                    Imola
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                BOOK NOW
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+</body>
+
+</html>
+```
